@@ -11,17 +11,21 @@ class PlacemarkMemStore {
     }
 
     fun create(placemark: PlacedMark) {
+        placemark.validate()
         placemark.id = lastId.incrementAndGet()
         placemarks.add(placemark)
     }
 
     fun update(placemark: PlacedMark): Boolean {
+        placemark.validate()
+
         val foundPlacedMark = findOne(placemark.id)
         return if (foundPlacedMark != null) {
             foundPlacedMark.title = placemark.title
             foundPlacedMark.description = placemark.description
             foundPlacedMark.x = placemark.x
             foundPlacedMark.y = placemark.y
+            foundPlacedMark.imageUri = placemark.imageUri
             true
         } else {
             false
