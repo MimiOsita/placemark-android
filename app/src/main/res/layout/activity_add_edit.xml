@@ -65,6 +65,12 @@
             android:text="Select Image" />
 
         <Button
+            android:id="@+id/confirmLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Set Location" />
+
+        <Button
             android:id="@+id/saveButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

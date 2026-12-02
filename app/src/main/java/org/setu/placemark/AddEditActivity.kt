@@ -2,6 +2,7 @@ package org.setu.placemark
 
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.os.PersistableBundle
 import android.widget.Button
@@ -28,6 +29,10 @@ class AddEditActivity : AppCompatActivity() {
     private var editingId: Long? = null
     private var selectedImageUri: Uri? = null
 
+    private var selectedLatitude: Double? = null
+
+    private var selectedLongitude: Double? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,6 +55,20 @@ class AddEditActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.selectImageButton).setOnClickListener {
             imagePicker.launch(arrayOf("image/*"))
+        }
+
+        findViewById<Button>(R.id.confirmLocation).setOnClickListener {
+            val intent = Intent(this, MapPickerActivity::class.java)
+
+            val lat = xInput.text.toString().toDoubleOrNull()
+            val lon = yInput.text.toString().toDoubleOrNull()
+            if (lat != null && lon != null) {
+                intent.putExtra("latitude", lat)
+                intent.putExtra("longitude", lon)
+            }
+
+            intent.putExtra("title", titleInput.text.toString().trim())
+            mapPicker.launch(intent)
         }
 
         val saveButton =
@@ -95,6 +114,25 @@ class AddEditActivity : AppCompatActivity() {
 
                 selectedImageUri = uri
                 imagePreview.setImageURI(uri)
+            }
+        }
+
+    val mapPicker =
+        registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) { result ->
+            if (result.resultCode == RESULT_OK) {
+                val data = result.data ?: return@registerForActivityResult
+                selectedLatitude = data.getDoubleExtra("latitude", 0.0)
+                selectedLongitude = data.getDoubleExtra("longitude", 0.0)
+
+                selectedLatitude?.let {
+                    xInput.setText(it.toString())
+                }
+
+                selectedLongitude?.let {
+                    yInput.setText(it.toString())
+                }
             }
         }
 
