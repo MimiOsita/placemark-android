@@ -2,11 +2,7 @@ package org.setu.placemark
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.PersistableBundle
-import android.view.Gravity
 import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -37,6 +33,8 @@ class MainActivity : AppCompatActivity() {
         val addMarkButton =
             findViewById<Button>(R.id.addMarkButton)
 
+
+
         viewMarksButton.setOnClickListener {
             startActivity(
                 Intent(this, MarkListActivity::class.java)
@@ -47,6 +45,10 @@ class MainActivity : AppCompatActivity() {
             startActivity(
                 Intent(this, AddEditActivity::class.java)
             )
+        }
+
+        findViewById<Button>(R.id.viewMapButton).setOnClickListener {
+            startActivity(Intent(this, MapListActivity::class.java))
         }
 
 

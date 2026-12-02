@@ -30,15 +30,13 @@
             android:name=".MarkListActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".MapPickerActivity"
             android:exported="false" />
-
+        <activity
+            android:name=".MapListActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
-
-
-
-
 
 </manifest>
