@@ -18,6 +18,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AppData.initialize(this)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
@@ -47,6 +48,8 @@ class MainActivity : AppCompatActivity() {
                 Intent(this, AddEditActivity::class.java)
             )
         }
+
+
 
     }
 
